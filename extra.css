@@ -1,0 +1,113 @@
+/* MADHYA · Listen player, Darshan viewer, Future skin. Loaded last. */
+
+/* ---- top bar: three more buttons; on a phone they shrink to their signs ---- */
+.bar-right { flex-wrap: nowrap; }
+.bar-right .pill { white-space: nowrap; }
+.pill.xp { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+.pill.xp .xi { font-size: .95em; line-height: 1; }
+.ds-pill .xi { font-family: var(--deva); font-size: 1.1em; }
+.pill.xp[aria-pressed="true"] { border-color: rgb(var(--er)); color: #fff; box-shadow: 0 0 16px rgba(var(--er), .45), 0 0 10px rgba(var(--er), .25) inset; }
+@media (max-width: 900px) {
+  .bar-right { gap: .3rem; }
+  .pill.xp .xl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pill.xp { padding: .3rem .6rem; min-width: 2.2rem; justify-content: center; }
+}
+@media (max-width: 560px) {
+  .topbar { padding-left: .6rem; padding-right: .6rem; }
+  .brand #brandName { display: none; }
+  .bar-right { gap: .22rem; }
+  .bar-right .pill { padding: .26rem .42rem; font-size: .76rem; white-space: nowrap; }
+  .pill.xp { min-width: 1.9rem; padding: .26rem .4rem; }
+}
+
+/* ---- Listen: the player bar ---- */
+.lp { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(13, 9, 6, .96); border-top: 1px solid rgba(var(--er), .6);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, .6), 0 -1px 24px rgba(var(--er), .2); padding-bottom: env(safe-area-inset-bottom, 0); }
+.lp[hidden] { display: none; }
+.lp-line { height: 3px; background: rgba(255, 255, 255, .08); }
+.lp-fill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, rgb(var(--er)), #ffe1a0); box-shadow: 0 0 10px rgb(var(--er)); transition: width .25s linear; }
+.lp-in { display: flex; align-items: center; gap: .6rem; max-width: var(--wide); margin: 0 auto; padding: .55rem .9rem; }
+.lp-b { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .16); background: transparent; color: var(--ash); font-size: 1rem; cursor: pointer; }
+.lp-b:hover, .lp-b:focus-visible { border-color: rgb(var(--er)); color: #fff; }
+.lp-play { width: 3rem; height: 3rem; background: rgb(var(--er)); border-color: rgb(var(--er)); color: #14060a; font-size: 1.05rem; box-shadow: 0 0 18px rgba(var(--er), .6); }
+.lp-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.lp-no { font-family: var(--tech); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--er)); }
+.lp-ttl { font-family: var(--display); font-weight: 600; font-size: 1.12rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lp-part { font-size: .82rem; color: var(--mute); }
+.lp-v { flex: none; display: inline-flex; align-items: center; gap: .35rem; font-size: .82rem; color: var(--dim); cursor: pointer; }
+.lp-v input { accent-color: rgb(var(--er)); width: 1rem; height: 1rem; }
+.lp-open { flex: none; }
+.has-lp body { padding-bottom: 5.2rem; }
+@media (max-width: 700px) { .lp-open, .lp-v span { display: none; } .lp-in { gap: .4rem; padding: .5rem .6rem; } .lp-b { width: 2.4rem; height: 2.4rem; } }
+
+/* ---- Darshan: the viewer ---- */
+.darshan { position: fixed; inset: 0; z-index: 200; background: #000; }
+.darshan[hidden] { display: none; }
+.ds-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; opacity: 0; }
+.ds-cv.in { animation: dsIn 1.4s ease forwards; }
+@keyframes dsIn { from { opacity: 0; } to { opacity: 1; } }
+.ds-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: .6rem; padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0));
+  background: linear-gradient(0deg, rgba(0, 0, 0, .78), transparent); pointer-events: none; }
+.ds-bar > * { pointer-events: auto; }
+.ds-b { flex: none; width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); background: rgba(0, 0, 0, .45); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.ds-b:hover, .ds-b:focus-visible { border-color: #fff; box-shadow: 0 0 18px rgba(255, 255, 255, .5); }
+.ds-count { font-family: var(--tech); font-size: .8rem; letter-spacing: .12em; color: rgba(255, 255, 255, .8); min-width: 3.6rem; text-align: center; }
+.ds-name { flex: 1 1 auto; min-width: 0; margin: 0 .4rem; font-family: var(--display); font-size: clamp(1.1rem, 3.4vw, 1.7rem); color: #fff; text-shadow: 0 0 18px rgba(0, 0, 0, .9), 0 0 30px rgba(255, 190, 110, .5); }
+.ds-hint { position: absolute; top: calc(.9rem + env(safe-area-inset-top, 0)); left: 0; right: 0; margin: 0; text-align: center; font-family: var(--tech); font-size: .74rem; letter-spacing: .18em;
+  text-transform: uppercase; color: rgba(255, 255, 255, .55); pointer-events: none; }
+.darshan.nogl .ds-name { text-align: center; }
+.in-darshan body { overflow: hidden; }
+
+/* ---- Future: the skin ---- */
+.future {
+  --night: #02030a; --deep: #050818; --panel: #070b1e; --panel-2: #0b1230;
+  --line: rgba(0, 240, 255, .2); --line-2: rgba(0, 240, 255, .42);
+  --ash: #e6fbff; --dim: #a9d8e6; --mute: #6f9fb4; --moon: #7df9ff;
+  --display: "Orbitron", "Chakra Petch", "Rajdhani", "Mukta", system-ui, sans-serif;
+  --body: "Rajdhani", "Chakra Petch", "Mukta", system-ui, sans-serif;
+  --tech: "Orbitron", "Chakra Petch", ui-monospace, monospace;
+  --fc: 0, 240, 255; --fm: 255, 40, 200;
+}
+.future body { background: #02030a; font-size: 1.06em; letter-spacing: .01em; }
+.future #neon { filter: hue-rotate(165deg) saturate(1.9) brightness(1.15) contrast(1.1); }
+.future body::before { content: ""; position: fixed; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: screen; opacity: .5;
+  background: linear-gradient(rgba(var(--fc), .07) 1px, transparent 1px) 0 0 / 100% 3px,
+              linear-gradient(90deg, rgba(var(--fc), .05) 1px, transparent 1px) 0 0 / 46px 46px, linear-gradient(rgba(var(--fc), .05) 1px, transparent 1px) 0 0 / 46px 46px; }
+.future body::after { content: ""; position: fixed; left: 0; right: 0; top: -20%; height: 20%; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(var(--fc), .1), transparent); animation: fuScan 7s linear infinite; }
+@keyframes fuScan { to { transform: translateY(700%); } }
+.future h1, .future h2, .future h3, .future .card .ttl, .future .lp-ttl { text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+.future h2 { text-shadow: 0 0 18px rgba(var(--fc), .7), 0 0 2px #fff; }
+.future #heroTitle .h1-name { font-weight: 900; letter-spacing: .1em; color: #fff; position: relative; display: inline-block;
+  text-shadow: 0 0 12px rgba(var(--fc), .95), 0 0 46px rgba(var(--fc), .6), 3px 0 0 rgba(var(--fm), .75), -3px 0 0 rgba(var(--fc), .75); animation: fuGlitch 5s steps(1) infinite; }
+@keyframes fuGlitch { 0%, 91%, 100% { transform: none; } 92% { transform: translate(3px, -1px) skewX(-4deg); } 94% { transform: translate(-3px, 1px) skewX(3deg); } 96% { transform: translate(1px, 0); } }
+.future #heroTitle .h1-tag { font-family: var(--tech); font-style: normal; font-size: clamp(.8rem, 2.4vw, 1.15rem); letter-spacing: .22em; color: rgb(var(--fc)); text-shadow: 0 0 14px rgba(var(--fc), .9); }
+.future .kicker, .future .lede, .future .meta { text-shadow: 0 0 12px rgba(0, 0, 0, .9); }
+.future .topbar { background: rgba(2, 3, 10, .82); border-bottom: 1px solid rgba(var(--fc), .6); box-shadow: 0 0 26px rgba(var(--fc), .35); }
+.future .pill, .future .btn { border-radius: 2px 12px 2px 12px; border-color: rgba(var(--fc), .6); font-family: var(--tech); font-size: .78em; letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: 0 0 12px rgba(var(--fc), .22), inset 0 0 12px rgba(var(--fc), .1); }
+.future .btn.primary, .future .lp-play { background: linear-gradient(100deg, rgb(var(--fc)), rgb(var(--fm))); border-color: transparent; color: #02030a; font-weight: 700; box-shadow: 0 0 26px rgba(var(--fc), .7), 0 0 60px rgba(var(--fm), .35); }
+.future .pill:hover, .future .btn:hover { box-shadow: 0 0 22px rgba(var(--fc), .7), inset 0 0 16px rgba(var(--fc), .25); color: #fff; }
+.future .pill.xp[aria-pressed="true"] { border-color: rgb(var(--fm)); box-shadow: 0 0 20px rgba(var(--fm), .7), inset 0 0 12px rgba(var(--fm), .3); }
+.future .card, .future .box, .future .today, .future .sheet, .future .music-room, .future .lang-menu, .future .menu { border-radius: 2px 18px 2px 18px; border-color: rgba(var(--fc), .5);
+  background-color: rgba(5, 8, 24, .86); box-shadow: 0 0 0 1px rgba(var(--fc), .12), 0 0 30px rgba(var(--fc), .16), inset 0 0 40px rgba(var(--fm), .06); }
+.future .card:hover { border-color: rgb(var(--fm)); box-shadow: 0 0 36px rgba(var(--fm), .45), inset 0 0 30px rgba(var(--fc), .12); }
+.future .card .no, .future .sheet .no-big, .future .lp-no { font-family: var(--tech); color: rgb(var(--fc)); text-shadow: 0 0 12px rgba(var(--fc), .9); }
+.future a { color: rgb(var(--fc)); }
+.future .verse .deva { text-shadow: 0 0 16px rgba(var(--fc), .6); }
+.future .lp { background: rgba(2, 3, 10, .96); border-top-color: rgb(var(--fc)); box-shadow: 0 -1px 30px rgba(var(--fc), .45); }
+.future .lp-fill { background: linear-gradient(90deg, rgb(var(--fc)), rgb(var(--fm))); box-shadow: 0 0 12px rgb(var(--fc)); }
+.future .body-svg, .future .hero svg { filter: hue-rotate(165deg) saturate(1.8) drop-shadow(0 0 14px rgba(var(--fc), .6)); }
+.future ::selection { background: rgb(var(--fm)); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .future body::after, .future #heroTitle .h1-name { animation: none; } .ds-cv.in { animation-duration: .01s; } }
+
+/* ---- Hebrew: text blocks read right to left; the top bar, the verses and the players keep their order ---- */
+.rtl main, .rtl .sheet, .rtl .foot, .rtl .menu, .rtl .music-room, .rtl .gate, .rtl .lp-txt, .rtl .ds-name { direction: rtl; }
+.rtl .kicker, .rtl .iast, .rtl .deva { direction: ltr; unicode-bidi: isolate; text-align: right; }
+@media (min-width: 62rem) { .rtl .hero-fig { right: auto; left: 4%; } }
+.rtl .verse { text-align: right; }
+.rtl .card, .rtl .lede, .rtl .hero-in { text-align: right; }
+.rtl .hero-actions { justify-content: flex-start; }
+:lang(he) body, :lang(ru) body { --body: "Mukta", "Arial Hebrew", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", sans-serif; }
+:lang(he) { --display: "Cormorant Garamond", "New Peninim MT", "Times New Roman", serif; }
+.future:lang(ru), .future:lang(he) { --display: "Orbitron", "Arial Black", "Helvetica Neue", system-ui, sans-serif; --body: "Rajdhani", "Helvetica Neue", system-ui, sans-serif; }

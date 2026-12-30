@@ -1,0 +1,82 @@
+/* MADHYA · neon layer. Loaded after aura.css. The yantra canvas, neon edges, the music room, the Osho box. */
+:root { --n2: 255, 64, 200; --n3: 64, 236, 255; --n4: 150, 96, 255; }
+
+#neon { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; pointer-events: none; }
+.has-neon #sky { display: none; }
+.has-neon .veil { background: radial-gradient(120% 90% at 50% 40%, rgba(9, 6, 4, 0) 0%, rgba(9, 6, 4, .35) 70%, rgba(9, 6, 4, .7) 100%); }
+.has-neon .gate { background: radial-gradient(80% 60% at 50% 45%, rgba(9, 6, 4, .5), rgba(9, 6, 4, .2) 60%, rgba(9, 6, 4, .55)); }
+.has-neon.gated main, .has-neon.gated footer.foot { visibility: hidden; }
+
+/* neon type: a hot core, the method colour around it, a far magenta and cyan fringe */
+.hero h1 .h1-name, .g-title {
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, .55), 0 0 22px rgba(var(--er), .9), 0 0 60px rgba(var(--er), .55), -3px 0 34px rgba(var(--n2), .45), 3px 0 34px rgba(var(--n3), .4);
+}
+.chapter h2 { text-shadow: 0 0 18px rgba(var(--er), .45), 0 0 50px rgba(var(--n4), .25); }
+.sheet h2 { text-shadow: 0 0 16px rgba(var(--er), .6), -2px 0 26px rgba(var(--n2), .3), 2px 0 26px rgba(var(--n3), .3); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .h1-name { animation: neon-breathe 7s ease-in-out infinite; }
+  @keyframes neon-breathe { 50% { text-shadow: 0 0 8px rgba(255, 255, 255, .7), 0 0 30px rgba(var(--er), 1), 0 0 84px rgba(var(--er), .7), -5px 0 46px rgba(var(--n2), .6), 5px 0 46px rgba(var(--n3), .55); } }
+}
+
+/* content panels float on dark glass so the words stay easy to read over the moving picture */
+.has-neon .chapter > .wrap { position: relative; }
+.has-neon .card, .has-neon .today, .has-neon .map-box, .has-neon .verse, .has-neon .tool {
+  background: rgba(14, 9, 6, .72); -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3);
+}
+.has-neon .topbar { background: rgba(9, 6, 4, .62); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(var(--er), .35), 0 8px 40px rgba(var(--er), .08); }
+
+/* a ring of light that runs round each card when it is touched */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.card { isolation: isolate; }
+.card:hover, .card:focus-visible {
+  border-color: transparent;
+  background: linear-gradient(rgba(14, 9, 6, .9), rgba(14, 9, 6, .9)) padding-box,
+              conic-gradient(from var(--spin), rgb(var(--c)), rgb(var(--n2)), rgb(var(--n3)), rgb(var(--n4)), rgb(var(--c))) border-box;
+  box-shadow: 0 0 28px rgba(var(--c), .35), 0 0 70px rgba(var(--n4), .16);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover, .card:focus-visible { animation: spin 3.2s linear infinite; }
+  @keyframes spin { to { --spin: 360deg; } }
+}
+.btn.primary { box-shadow: 0 0 18px rgba(var(--er), .55), 0 0 46px rgba(var(--er), .25); }
+.pill.lang { box-shadow: 0 0 12px rgba(var(--er), .35) inset; }
+.sheet { box-shadow: 0 30px 90px rgba(0, 0, 0, .8), 0 0 0 1px rgba(var(--er), .5), 0 0 60px rgba(var(--er), .3), -30px 0 120px rgba(var(--n2), .12), 30px 0 120px rgba(var(--n3), .12); }
+.body-svg { filter: drop-shadow(0 0 10px rgba(var(--er), .55)) drop-shadow(0 0 34px rgba(var(--n4), .25)); }
+
+/* the music room */
+.pill.snd { letter-spacing: .04em; }
+.music-room {
+  position: absolute; right: clamp(.6rem, 3vw, 1.4rem); top: calc(100% + .5rem); width: min(21rem, calc(100vw - 1.2rem)); z-index: 40;
+  padding: .9rem; border: 1px solid rgba(var(--er), .55); border-radius: 3px 18px 3px 18px;
+  background: rgb(13, 9, 6);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .7), 0 0 40px rgba(var(--er), .2);
+}
+.music-room[hidden] { display: none; }
+.mr-h { margin: 0 0 .5rem; font-family: var(--tech); font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.mr-t {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; width: 100%; text-align: left; cursor: pointer;
+  margin-top: .3rem; padding: .5rem .7rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .09); background: transparent; color: var(--ash); font: inherit;
+}
+.mr-t:hover { border-color: rgba(var(--er), .6); }
+.mr-t[aria-pressed="true"] { border-color: rgb(var(--er)); background: rgba(var(--er), .14); box-shadow: 0 0 18px rgba(var(--er), .25) inset; color: #fff; }
+.mr-n { font-size: 1rem; } .mr-d { font-size: .8rem; color: var(--mute); line-height: 1.35; }
+.mr-v { display: flex; align-items: center; gap: .7rem; margin-top: .8rem; font-size: .82rem; color: var(--dim); }
+.mr-v input { flex: 1; accent-color: rgb(var(--er)); }
+.mr-note { margin: .6rem 0 0; font-size: .76rem; line-height: 1.45; color: var(--mute); }
+
+/* Osho pointer */
+.box.osho { border: 1px solid rgba(var(--n4), .5); background: rgba(var(--n4), .08); }
+.box.osho .bt { color: rgb(190, 160, 255); }
+.box.osho p { margin: .35rem 0 0; }
+.box.osho .osho-n { font-size: .86rem; color: var(--mute); }
+.box.osho .btn { margin-top: .7rem; }
+
+/* language menu */
+.lang-menu { position: absolute; right: clamp(.6rem, 3vw, 1.4rem); top: calc(100% + .5rem); z-index: 41; display: flex; flex-direction: column; gap: .3rem; padding: .6rem;
+  border: 1px solid rgba(var(--er), .55); border-radius: 3px 16px 3px 16px; background: rgb(13, 9, 6); box-shadow: 0 20px 60px rgba(0, 0, 0, .7), 0 0 40px rgba(var(--er), .2); }
+.lang-menu[hidden] { display: none; }
+.lang-menu button { min-width: 12rem; text-align: left; white-space: nowrap; padding: .5rem .8rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .09); background: transparent; color: var(--ash); font: inherit; cursor: pointer; }
+.lang-menu button:hover { border-color: rgba(var(--er), .6); }
+.lang-menu button[aria-pressed="true"] { border-color: rgb(var(--er)); background: rgba(var(--er), .14); color: #fff; }
+.g-langs { flex-wrap: wrap; justify-content: center; }
