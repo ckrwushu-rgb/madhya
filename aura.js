@@ -66,10 +66,11 @@
   function setTint(rgb) { tint = rgb.slice(); root.style.setProperty("--er", rgb.join(", ")); }
 
   /* ---------- the body ---------- */
+  /* the figure is the Shiva painting (img/shiva.webp, 1584x672); points are in its pixels */
   var PT = {
-    above: [200, 18], crown: [200, 66], skull: [200, 100], brow: [200, 104], eyes: [[187, 108], [213, 108]],
-    ears: [[166, 113], [234, 113]], nose: [200, 124], mouth: [200, 136], throat: [200, 172], heart: [200, 258],
-    navel: [200, 310], root: [200, 378], armpits: [[147, 206], [253, 206]], hands: [[84, 328], [316, 328]], seat: [200, 392]
+    above: [793, 22], crown: [793, 80], skull: [793, 112], brow: [793, 120], eyes: [[772, 139], [815, 139]],
+    ears: [[750, 166], [838, 166]], nose: [793, 160], mouth: [793, 181], throat: [793, 226], heart: [793, 292],
+    navel: [793, 395], root: [793, 455], armpits: [[708, 302], [880, 302]], hands: [[566, 420], [1020, 346]], seat: [793, 528]
   };
   var NAME = {
     above: { en: "the end of twelve, above the head", hi: "द्वादशांत, सिर के ऊपर" }, crown: { en: "the crown", hi: "शिखा" },
@@ -96,52 +97,44 @@
   };
   function focusOf(s) { return OVR[s.n] || CATF[s.c] || ["whole"]; }
 
-  var HALF = "M200,150 L188,150 C187,163 176,169 158,173 C134,178 118,190 113,212 C108,236 103,262 95,288 C90,304 72,316 54,328 C30,343 22,366 38,382 C56,398 104,402 142,399 C166,397 186,393 200,393";
-  var GAP = "M140,214 C137,242 138,272 146,300 C134,312 121,318 111,318 C119,296 125,262 129,232 C131,223 135,216 140,214 Z";
-  var LEG = "M62,348 C108,374 160,381 200,373";
-  var CH = [378, 345, 310, 258, 172, 104, 66];
+  var CH = [455, 425, 395, 292, 226, 120, 80];
   var uid = 0;
   function nadi(sign) {
     var d = "", y, x;
-    for (y = 378; y >= 104; y -= 6) { x = 200 + sign * 17 * Math.sin(Math.PI * (378 - y) / 54.8); d += (d ? " L" : "M") + x.toFixed(1) + "," + y; }
+    for (y = 455; y >= 120; y -= 7) { x = 793 + sign * 22 * Math.sin(Math.PI * (455 - y) / 67); d += (d ? " L" : "M") + x.toFixed(1) + "," + y; }
     return d;
   }
+  function hueOf(s) { return ((HUE[s.c] === undefined ? 14 : HUE[s.c]) + ((s.n * 11) % 21) - 10 + 360) % 360; }
   function bodySVG(focus, opt) {
     opt = opt || {};
     var id = "b" + (++uid), f = {}, i, j, o = [], pts = [];
     (focus || []).forEach(function (k) { f[k] = 1; });
-    var cls = "body-svg" + (f.whole ? " m-whole" : "") + (f.skin ? " m-skin" : "") + (f.hollow ? " m-hollow" : "") + (f.space ? " m-space" : "") + (f.spine ? " m-spine" : "");
-    o.push('<svg class="' + cls + '" viewBox="0 -24 400 444" aria-hidden="true" focusable="false">');
-    o.push('<defs><radialGradient id="' + id + 'g" cx="50%" cy="46%" r="62%"><stop offset="0" stop-color="rgb(var(--er))" stop-opacity=".34"/><stop offset=".6" stop-color="rgb(var(--er))" stop-opacity=".12"/><stop offset="1" stop-color="rgb(var(--er))" stop-opacity=".03"/></radialGradient>');
-    o.push('<filter id="' + id + 'f" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>');
-    o.push('<pattern id="' + id + 'p" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 .5H6" stroke="rgb(var(--er))" stroke-width=".5" opacity=".5"/></pattern>');
-    o.push('<g id="' + id + 's"><path d="' + HALF + '"/><path d="' + HALF + '" transform="translate(400 0) scale(-1 1)"/><ellipse cx="200" cy="108" rx="33" ry="40"/><circle cx="200" cy="60" r="13"/></g>');
-    o.push('<clipPath id="' + id + 'c"><use href="#' + id + 's"/></clipPath></defs>');
+    var cls = "body-svg shiva-svg" + (f.whole ? " m-whole" : "") + (f.skin ? " m-skin" : "") + (f.hollow ? " m-hollow" : "") + (f.space ? " m-space" : "") + (f.spine ? " m-spine" : "");
+    var sh = opt.hue === undefined ? 0 : Math.round(((opt.hue - 240 + 540) % 360) - 180);
+    o.push('<svg class="' + cls + '" style="--sh:' + sh + 'deg" viewBox="453 -50 680 680" aria-hidden="true" focusable="false">');
+    o.push('<defs><filter id="' + id + 'f" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>');
+    o.push('<radialGradient id="' + id + 'r" gradientUnits="userSpaceOnUse" cx="793" cy="296" r="352"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset=".86" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>');
+    o.push('<mask id="' + id + 'm" maskUnits="userSpaceOnUse" x="453" y="-50" width="680" height="680"><rect x="453" y="-50" width="680" height="680" fill="url(#' + id + 'r)"/></mask></defs>');
     /* yantra and aura */
-    o.push('<g class="yantra"><circle cx="200" cy="222" r="196"/><circle cx="200" cy="222" r="182"/>');
+    o.push('<g transform="translate(793 290) scale(1.66) translate(-200 -222)"><g class="yantra"><circle cx="200" cy="222" r="196"/><circle cx="200" cy="222" r="182"/>');
     for (i = 0; i < 16; i++) o.push('<path d="M200,26 C210,40 210,52 200,62 C190,52 190,40 200,26" transform="rotate(' + (i * 22.5) + ' 200 222)"/>');
-    o.push('<path d="M200,52 L347,307 L53,307 Z"/><path d="M200,392 L53,137 L347,137 Z"/></g>');
-    o.push('<g class="rings"><ellipse cx="200" cy="232" rx="150" ry="178"/><ellipse cx="200" cy="232" rx="170" ry="200"/><ellipse cx="200" cy="232" rx="190" ry="222"/></g>');
-    /* body */
-    o.push('<use class="glow" href="#' + id + 's" filter="url(#' + id + 'f)"/>');
-    o.push('<use class="flesh" href="#' + id + 's" fill="url(#' + id + 'g)"/>');
-    o.push('<g clip-path="url(#' + id + 'c)"><rect class="lines" x="0" y="-24" width="400" height="444" fill="url(#' + id + 'p)"/><rect class="scan" x="0" y="-60" width="400" height="46"/></g>');
-    o.push('<g class="edge"><path d="' + HALF + '"/><path d="' + HALF + '" transform="translate(400 0) scale(-1 1)"/><ellipse cx="200" cy="108" rx="33" ry="40"/><circle cx="200" cy="60" r="13"/>');
-    o.push('<path class="thin" d="' + LEG + '"/><path class="thin" d="' + LEG + '" transform="translate(400 0) scale(-1 1)"/>');
-    o.push('<ellipse class="thin" cx="166" cy="113" rx="4" ry="9"/><ellipse class="thin" cx="234" cy="113" rx="4" ry="9"/></g>');
-    o.push('<path class="gapp" d="' + GAP + '"/><path class="gapp" d="' + GAP + '" transform="translate(400 0) scale(-1 1)"/>');
+    o.push('<path d="M200,52 L347,307 L53,307 Z"/><path d="M200,392 L53,137 L347,137 Z"/></g></g>');
+    /* Shiva */
+    o.push('<g mask="url(#' + id + 'm)"><image class="shiva" href="img/shiva.webp" x="0" y="0" width="1584" height="672" preserveAspectRatio="none"/>');
+    o.push('<rect class="scan" x="453" y="-110" width="680" height="70"/></g>');
+    o.push('<g transform="translate(793 300) scale(1.5) translate(-200 -232)"><g class="rings"><ellipse cx="200" cy="232" rx="150" ry="178"/><ellipse cx="200" cy="232" rx="170" ry="200"/><ellipse cx="200" cy="232" rx="190" ry="222"/></g></g>');
     /* channels */
-    o.push('<g class="nadi"><path d="' + nadi(1) + '"/><path d="' + nadi(-1) + '"/><path class="mid" d="M200,378 L200,66"/><path class="up" d="M200,66 L200,18"/></g>');
-    for (i = 0; i < CH.length; i++) o.push('<circle class="chakra" data-i="' + i + '" cx="200" cy="' + CH[i] + '" r="3.2"/>');
-    o.push('<circle class="chakra top" data-i="7" cx="200" cy="18" r="3.2"/>');
+    o.push('<g class="nadi"><path d="' + nadi(1) + '"/><path d="' + nadi(-1) + '"/><path class="mid" d="M793,455 L793,80"/><path class="up" d="M793,80 L793,22"/></g>');
+    for (i = 0; i < CH.length; i++) o.push('<circle class="chakra" data-i="' + i + '" cx="793" cy="' + CH[i] + '" r="4.5"/>');
+    o.push('<circle class="chakra top" data-i="7" cx="793" cy="22" r="4.5"/>');
     /* focus */
     Object.keys(f).forEach(function (k) { var p = PT[k]; if (!p) return; if (typeof p[0] === "number") pts.push([p, k]); else for (j = 0; j < p.length; j++) pts.push([p[j], k]); });
     pts.forEach(function (pp, n) {
-      var p = pp[0], big = pp[1] === "skull" ? 24 : pp[1] === "heart" ? 15 : 11;
-      o.push('<g class="fx" style="animation-delay:' + (-n * 0.9) + 's"><circle class="halo" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (big + 10) + '" filter="url(#' + id + 'f)"/><circle class="ring" cx="' + p[0] + '" cy="' + p[1] + '" r="' + big + '"/><circle class="core" cx="' + p[0] + '" cy="' + p[1] + '" r="3.4"/></g>');
+      var p = pp[0], big = pp[1] === "skull" ? 34 : pp[1] === "heart" ? 22 : pp[1] === "eyes" ? 11 : 16;
+      o.push('<g class="fx" style="animation-delay:' + (-n * 0.9) + 's"><circle class="halo" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (big + 14) + '" filter="url(#' + id + 'f)"/><circle class="ring" cx="' + p[0] + '" cy="' + p[1] + '" r="' + big + '"/><circle class="core" cx="' + p[0] + '" cy="' + p[1] + '" r="4"/></g>');
     });
-    if (!reduce && (f.spine || opt.rise)) o.push('<circle class="mover" cx="200" r="5" filter="url(#' + id + 'f)"><animate attributeName="cy" values="378;18" dur="6.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="6.5s" repeatCount="indefinite"/></circle>');
-    if (!reduce && f.flow) o.push('<circle class="mover" cx="200" r="5" filter="url(#' + id + 'f)"><animate attributeName="cy" values="258;18;258" dur="10s" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" repeatCount="indefinite"/></circle>');
+    if (!reduce && (f.spine || opt.rise)) o.push('<circle class="mover" cx="793" r="7" filter="url(#' + id + 'f)"><animate attributeName="cy" values="455;22" dur="6.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="6.5s" repeatCount="indefinite"/></circle>');
+    if (!reduce && f.flow) o.push('<circle class="mover" cx="793" r="7" filter="url(#' + id + 'f)"><animate attributeName="cy" values="292;22;292" dur="10s" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" repeatCount="indefinite"/></circle>');
     o.push("</svg>");
     return o.join("");
   }
@@ -342,7 +335,7 @@
     stopVoice();
     var rgb = rgbOf(s), f = focusOf(s);
     setTint(rgb); sheet.style.setProperty("--er", rgb.join(", "));
-    var fig = h("div", "aura-fig"); fig.innerHTML = bodySVG(f, {});
+    var fig = h("div", "aura-fig"); fig.innerHTML = bodySVG(f, { hue: hueOf(s) });
     var cap = h("p", "aura-cap"), lab = h("span", "lab", S("focus"));
     cap.appendChild(lab);
     var skip = f.indexOf("flow") >= 0 ? { heart: 1, above: 1 } : f.indexOf("spine") >= 0 ? { root: 1, crown: 1 } : {};
@@ -380,7 +373,7 @@
   /* ---------- hero figure, card colours, topbar, reveal ---------- */
   function hero() {
     var he = document.querySelector(".hero"); if (!he || he.querySelector(".hero-fig")) return;
-    var fig = h("div", "hero-fig"); fig.innerHTML = bodySVG(["heart"], { rise: true });
+    var fig = h("div", "hero-fig hero-shiva"); fig.innerHTML = '<img src="img/shiva.webp" alt="" decoding="async"><i class="hs-glow"></i><i class="hs-veil"></i>';
     he.insertBefore(fig, he.firstChild);
   }
   var byN = {}; (window.VBT_SUTRAS || []).forEach(function (s) { byN[s.n] = s; });

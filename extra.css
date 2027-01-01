@@ -111,3 +111,58 @@
 :lang(he) body, :lang(ru) body { --body: "Mukta", "Arial Hebrew", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", sans-serif; }
 :lang(he) { --display: "Cormorant Garamond", "New Peninim MT", "Times New Roman", serif; }
 .future:lang(ru), .future:lang(he) { --display: "Orbitron", "Arial Black", "Helvetica Neue", system-ui, sans-serif; --body: "Rajdhani", "Helvetica Neue", system-ui, sans-serif; }
+
+/* ---------- Shiva figure (img/shiva.webp) in place of the drawn body ---------- */
+.shiva-svg { overflow: hidden; border-radius: 50%; }
+.shiva-svg .shiva { transform-box: fill-box; transform-origin: 50% 46%; filter: hue-rotate(var(--sh, 0deg)) saturate(1.25);
+  animation: shivaHue 16s ease-in-out infinite, shivaFloat 11s ease-in-out infinite; }
+@keyframes shivaHue {
+  0%, 100% { filter: hue-rotate(calc(var(--sh, 0deg) - 40deg)) saturate(1.2) brightness(1); }
+  35% { filter: hue-rotate(calc(var(--sh, 0deg) + 10deg)) saturate(1.55) brightness(1.12); }
+  70% { filter: hue-rotate(calc(var(--sh, 0deg) + 55deg)) saturate(1.35) brightness(1.05); }
+}
+@keyframes shivaFloat { 0%, 100% { transform: translateY(5px) scale(1); } 50% { transform: translateY(-7px) scale(1.025); } }
+@keyframes shivaScan { 0% { transform: translateY(0); } 100% { transform: translateY(820px); } }
+.shiva-svg .scan { fill: rgba(var(--er), .16); animation: shivaScan 8s linear infinite; mix-blend-mode: screen; }
+.shiva-svg .yantra { stroke: rgba(var(--er), .45); stroke-width: .6; }
+.shiva-svg .rings { stroke: rgba(var(--er), .3); }
+.shiva-svg .nadi { stroke: rgba(255, 236, 190, .5); stroke-width: 1.1; }
+.shiva-svg .nadi .mid { stroke: rgba(255, 255, 255, .6); stroke-width: 1.5; }
+.shiva-svg .chakra.lit { r: 7px; }
+.shiva-svg .fx .ring { stroke-width: 1.6; }
+.shiva-svg.m-spine .nadi .mid { stroke-width: 2.8; }
+.shiva-svg.m-whole .shiva { animation: shivaHue 16s ease-in-out infinite, shivaFloat 11s ease-in-out infinite, shivaWhole 5s ease-in-out infinite; }
+@keyframes shivaWhole { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+.shiva-svg.m-hollow .shiva { opacity: .42; }
+.shiva-svg.m-skin { filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 22px rgba(var(--er), .9)); }
+.shiva-svg.m-space .rings { stroke: rgba(var(--er), .85); stroke-width: 1.4; }
+.aura-fig { width: min(19rem, 78%); }
+@media (min-width: 44rem) { .aura-fig { width: 19rem; } }
+
+/* hero: the whole painting behind the words, colours turning slowly */
+.hero-fig.hero-shiva { inset: 0; right: 0; left: 0; top: 0; width: auto; transform: none; opacity: 1; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.hero-shiva img { position: absolute; left: -3%; top: -2%; width: 106%; height: calc(104vh - 3.6rem); height: calc(104svh - 3.6rem); object-fit: cover; object-position: 12% 50%;
+  -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent);
+  animation: heroHue 48s linear infinite, heroDrift 26s ease-in-out infinite alternate; will-change: filter, transform; }
+@keyframes heroHue {
+  0% { filter: hue-rotate(0deg) saturate(1.15); } 25% { filter: hue-rotate(90deg) saturate(1.45); } 50% { filter: hue-rotate(180deg) saturate(1.25); }
+  75% { filter: hue-rotate(270deg) saturate(1.45); } 100% { filter: hue-rotate(360deg) saturate(1.15); }
+}
+@keyframes heroDrift { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.07) translate(-1.2%, -1%); } }
+.hero-shiva .hs-glow { position: absolute; inset: 0; mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(40% 55% at 64% 44%, rgba(var(--er), .45), transparent 70%); animation: pulse 6s ease-in-out infinite; }
+.hero-shiva .hs-veil { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(6, 4, 9, .92) 0%, rgba(6, 4, 9, .78) 30%, rgba(6, 4, 9, .25) 52%, transparent 66%); }
+.rtl .hero-fig.hero-shiva { left: 0; right: 0; }
+.rtl .hero-shiva img { object-position: 88% 50%; }
+.rtl .hero-shiva .hs-veil { transform: scaleX(-1); }
+.rtl .hero-shiva .hs-glow { transform: scaleX(-1); }
+@media (max-width: 61.99rem) {
+  .hero-fig.hero-shiva { right: 0; top: 0; width: auto; transform: none; opacity: 1; }
+  .hero-shiva img { object-position: 50% 50%; }
+  .hero-shiva .hs-veil, .rtl .hero-shiva .hs-veil { transform: none; background: linear-gradient(rgba(6, 4, 9, .5), rgba(6, 4, 9, .72) 45%, rgba(6, 4, 9, .88)); }
+  .hero-shiva .hs-glow { background: radial-gradient(70% 40% at 50% 38%, rgba(var(--er), .4), transparent 70%); }
+}
+.future .hero-shiva img { animation-duration: 20s, 26s; }
+@media (prefers-reduced-motion: reduce) { .hero-shiva img, .hero-shiva .hs-glow, .shiva-svg .shiva { animation: none !important; } }
